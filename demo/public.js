@@ -22,20 +22,47 @@ function showRaw(data) {
   link.textContent = "Download JSON";
 }
 function setupIntro() {
-  const key = overview.account.id;
-  const stories = {
-    "A-101":["Would you pitch a $250K upgrade during an outage?","Review the customer history, test a team handoff and see where the AI got it wrong."],
-    "A-102":["Does $1,800 in unbilled work mean lost revenue?","Check the service record and ask Finance to verify credits or waivers."],
-    "A-103":["What if the last meeting has no notes?","Check what you can verify and what needs a follow-up before the next call."]
-  };
-  [byId("story").textContent,byId("context").textContent] = stories[key];
-  byId("tour").textContent = key === "A-101" ? "Start guided tour →" : "Review action plan →";
-  byId("tour").onclick = () => {
-    if (key === "A-101") demoStep(0);
-    else {section = "Action plan"; renderSection(); byId("plan").scrollIntoView({block:"start"});}
-  };
-  byId("handoff").onclick = () => openHandoff();
+  const isCity = overview.account.id === "A-101";
+  const inbox = byId("handoff");
+  if (isCity) {
+    const state = serviceHistory().at(-1);
+    byId("story").textContent = pending() ? "Your turn · Service recovery" : "Service recovery · " + state;
+    byId("context").textContent = {
+      Proposed:"Review the proposed Support task before it can be assigned.",
+      Approved:"The task is approved. You still need to assign it in the simulation.",
+      Rejected:"No task was created. The outage is still open.",
+      Executed:"The simulated task is with Support. The outage is still open."
+    }[state];
+    inbox.textContent = (pending() ? "Review task" : "View decision") + " →";
+    inbox.onclick = () => goPrep(5);
+  } else {
+    byId("story").textContent = "Team coordination";
+    byId("context").textContent = "Review a simulated task for this account.";
+    inbox.textContent = "Team handoff →";
+    inbox.onclick = () => openHandoff();
+  }
+  inbox.parentNode.classList.toggle("waiting",isCity && pending());
 }
+
+function sectionHeading() {
+  const groups = {
+    Overview:["file","Dashboard","Account summary","Read-only"],
+    Assets:["box","Products","Equipment inventory","Browse records"],
+    Coverage:["box","Products","Service coverage","Browse records"],
+    "Action plan":["date","Tasks","Recommended actions","Review priorities"],
+    "Team handoff":["send","Decision","Task approval","Simulation"],
+    Support:["alert","Support","Service issues","Case records"],
+    Expansion:["trend","Scenario","Expansion readiness","Try a scenario"],
+    Commercial:["trend","Account","Commercial history","Read-only"],
+    Meetings:["date","Account","Meeting notes","Read-only"],
+    People:["building","Account","Decision makers","Read-only"]
+  };
+  const [symbol,area,heading,hint] = groups[section];
+  const box = byId("sectionHeading");
+  box.parentElement.dataset.area = area;
+  box.replaceChildren(icon(symbol),block("",eyebrow(area),el("h2",heading)),el("small",hint));
+}
+
 function openHandoff(id) {
   section = "Team handoff";
   renderSection(id);
@@ -62,9 +89,10 @@ function handoff(account, id) {
   };
   function decide(next) {
     simulated.set(stateKey,next ? [...log,next] : ["Proposed"]);
+    setupIntro();
     openHandoff(plan.id);
   }
-  panel.append(el("div","Team handoff · Simulation","label"),el("h2","Is the account ready for a meeting?"),
+  panel.append(el("h2","Is the account ready for a meeting?"),
     el("p",service ? "At risk · Two open escalations take priority. Sales needs a recovery update from Support before discussing expansion." :
       key === "A-102" ? "Needs review · Confirm billing and contract evidence before making commitments." :
       "Needs review · Ask the organizer for the missing meeting notes and verify installation."),

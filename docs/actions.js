@@ -198,47 +198,9 @@ function planPanel(account, renewals) {
   panel.append(filters, list);
   show("All");
   if (account.account.id === "A-101") {
-    const demo = el("button", "Walk through the Springfield demo →", "link demo-start");
-    demo.onclick = () => demoStep(0);
+    const demo = el("button", "Prepare for my meeting →", "link demo-start");
+    demo.onclick = () => goPrep(0);
     heading.after(demo);
   }
   return panel;
-}
-
-// The walkthrough opens real tabs and evidence. It never changes customer records.
-function demoStep(index) {
-  const steps = [
-    ["Overview", "Why pause a $250,000 pitch?", "Check the critical outage and the recovery promise in the last meeting.", "reviewEntry"],
-    ["Assets", "Start with what is installed", "Ten serialized units. Only six installations are confirmed.", "assets"],
-    ["Coverage", "Why did radio support lapse?", "Procurement is waiting for budget approval. Inspect the renewal note.", "AS-103"],
-    ["Coverage", "Was maintenance included?", "The original order specifies in-house maintenance. Exclude it from the forecast.", "AS-110"],
-    ["Commercial", "Check the pipeline", "The fleet upgrade already exists. Its deal value cannot be counted again.", "O-101"],
-    ["Action plan", "Follow the existing renewal", "Start with service recovery and check budget approval on R-105.", "task-renew-R-105"],
-    ["Action plan", "Hold the pitch and dismiss the false lead", "Review the upgrade and recorder decisions. Download the plan for the meeting.", "task-upgrade-O-101"]
-  ];
-  const [tab, title, caption, targetId] = steps[index];
-  section = tab;
-  renderSection(targetId);
-  const banner = el("div", "", "demo-banner");
-  const controls = el("div", "", "bar");
-  const exit = el("button", "Exit", "demo-exit");
-  exit.onclick = () => { section = "Action plan"; renderSection(); byId("plan").focus(); byId("plan").scrollIntoView({block:"start"}); };
-  const next = el("button", index === steps.length-1 ? "Finish" : "Next →");
-  next.onclick = index === steps.length-1 ? exit.onclick : () => demoStep(index + 1);
-  controls.append(el("span", "Springfield demo · " + (index+1) + " / " + steps.length, "label"), exit);
-  if (index) {
-    const back = el("button", "Back");
-    back.onclick = () => demoStep(index - 1);
-    controls.append(back);
-  }
-  controls.append(next);
-  banner.append(controls, el("h3", title), el("p", caption));
-  byId("demo").append(banner);
-  const target = byId(targetId);
-  if (target) {
-    target.classList.add("demo-focus");
-    byId("demo").classList.add("playing");
-    target.scrollIntoView({block:"start"});
-  }
-  next.focus({preventScroll:true});
 }

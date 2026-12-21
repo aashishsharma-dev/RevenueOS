@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>RevenueOS · Account 360 demo</title>
+  <title>RevenueOS · Meeting prep</title>
   <meta name="description" content="Explore a customer account, review an AI recommendation and decide whether to approve a follow-up. Interactive portfolio project with fictional records.">
-  <meta property="og:title" content="RevenueOS · Would you pitch a $250K upgrade during an outage?">
+  <meta property="og:title" content="RevenueOS · Prepare for a customer meeting with AI">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://aashishsharma-dev.github.io/RevenueOS/">
-  <meta property="og:description" content="Explore a fictional account, try the approval workflow and see how a local AI model performed on 25 tests.">
+  <meta property="og:description" content="Review the last meeting, spot an outage and decide whether to approve an AI follow-up. See where Qwen got it wrong.">
   <meta property="og:image" content="https://aashishsharma-dev.github.io/RevenueOS/preview.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -20,8 +20,10 @@
   <script defer src="./assets.js"></script>
   <script defer src="./coverage.js"></script>
   <link rel="stylesheet" href="./public.css">
+  <link rel="stylesheet" href="./prep.css">
   <script defer src="./fixtures.js"></script>
   <script defer src="./public.js"></script>
+  <script defer src="./prep.js"></script>
   <script defer src="./actions.js"></script>
   <script defer src="./copilot.js"></script>
   <script defer src="./report.js"></script>
@@ -44,21 +46,40 @@
   <strong><svg aria-hidden="true" width="32" height="29" viewBox="0 0 33 29">
     <path d="M1 25 13 4h6L7 25ZM11 25 23 4h6L17 25Z" fill="#70dfcb"/>
     <path d="M22 25 27 16l5 9Z" fill="white"/></svg>RevenueOS</strong>
-  <span class="product">Account 360</span>
+  <div class="switcher"><a href="#prep" id="prepLink">Meeting prep</a>
+  <a href="#account" id="accountLink">Account 360</a></div>
   <a class="company" href="https://github.com/aashishsharma-dev/RevenueOS">GitHub ↗</a><a class="eval-link" href="./evaluation.html">AI evaluation ↗</a><small>Synthetic data</small>
 </div></header>
-<main class="wrap">
-  <section class="intro" aria-label="Try the demo">
-    <div>
-      <div class="label">Interactive portfolio · Synthetic data</div>
-      <h2 id="story">Would you pitch a $250K upgrade during an outage?</h2>
-      <p id="context">Check the customer history, decide what Sales should do next and review the AI’s advice.</p>
+<main id="prep" class="wrap" hidden>
+  <div class="prep-top">
+    <div><h1>Prepare for my meeting</h1>
+      <p>City of Springfield &nbsp;·&nbsp; Sales &nbsp;·&nbsp; <span id="asOf"></span></p></div>
+    <button id="inbox"></button>
+  </div>
+  <div class="prep-grid">
+    <aside class="route">
+      <div class="route-heading"><b>Meeting prep</b><small>2 min tour</small></div>
+      <ol id="steps" aria-label="Meeting preparation steps"></ol>
+      <div class="quick-nav"><select id="stepPicker" aria-label="Jump to a step"></select></div>
+      <div class="track"><div id="progressBar"></div></div>
+      <p>Fictional account · Recorded AI<br>Reload to reset decisions.</p>
+    </aside>
+    <div class="sheet">
+      <section id="scene" aria-labelledby="sceneTitle"></section>
+      <div class="foot">
+        <button id="backStep">← Back</button>
+        <span id="position"></span>
+        <button class="go" id="nextStep"></button>
+      </div>
     </div>
-    <div class="launch">
-      <button type="button" id="tour">Start guided tour →</button>
-      <button type="button" id="handoff">Try an approval</button>
-    </div>
-  </section>
+  </div>
+  <p class="disclosure">Interactive demo with fictional data and recorded Qwen responses. Reload to reset. Nothing is sent.</p>
+</main>
+<main class="wrap" id="desk" hidden>
+  <div class="deskbar">
+    <div><strong id="story">Account dashboard</strong><p id="context"></p></div>
+    <button class="team-btn" id="handoff"></button>
+  </div>
   <div class="bar heading">
     <span class="avatar"><svg class="icon"><use href="#building"/></svg></span>
     <div class="accountHead">
@@ -78,7 +99,7 @@
     <div class="layout">
       <div class="workspace">
         <nav id="tabs" aria-label="Account sections"></nav>
-        <div id="demo"></div>
+        <div id="sectionHeading"></div>
         <div id="reviewEntry"></div>
         <section id="renewal" class="panel">
           <div class="bar spread">

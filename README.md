@@ -1,19 +1,22 @@
 # RevenueOS
 
-**Would you pitch a $250,000 upgrade while the customer is dealing with a critical outage?**
+**What do I need to know before my next customer meeting?**
+
+RevenueOS brings meeting notes, renewals and support updates together. Walk through a fictional sales call, decide whether to send an internal follow-up and see a case where the AI got it wrong.
 
 [Explore the interactive demo](https://aashishsharma-dev.github.io/RevenueOS/) · [Review the AI results](https://aashishsharma-dev.github.io/RevenueOS/evaluation.html) · [Run it locally](SETUP.md)
 
 RevenueOS is a portfolio project for sales and customer success teams. It brings purchase history, installed equipment, support cases, renewal terms, decision makers and meeting notes together so a seller can decide what to discuss and which teammate needs to follow up.
 
-[![RevenueOS demo showing an upgrade on hold during a critical outage](demo/preview.png)](https://aashishsharma-dev.github.io/RevenueOS/)
+[![RevenueOS meeting prep demo with a pending Support request](demo/preview.png)](https://aashishsharma-dev.github.io/RevenueOS/)
 
 ## Try it in two minutes
 
-1. Choose **Start guided tour**. Follow the Springfield upgrade from the last meeting to the service escalation, original order and open opportunity.
-2. Choose **Try an approval**. Review a Support follow-up, approve it and simulate execution. Try rejecting it instead.
-3. Switch to **Springfield Transit Authority**. Check why an unbilled $1,800 service line needs verification before Sales can call it lost revenue.
-4. Open **AI evaluation** and inspect F05. The customer signed off, yet the model asked for another timeline. Would you approve that task?
+1. Start in **Meeting prep**. Compare the last meeting with $120,000 in upcoming renewals and a $250,000 fleet upgrade opportunity.
+2. Check the outage and the sample Support update. See why Customer Success is waiting and why Sales should hold the upgrade discussion.
+3. Review the recorded Qwen suggestion. Reject it, or choose **Approve proposal** and then **Simulate execution**. Nothing is sent. Reload to start over.
+4. Open **Where AI missed** for the signed-off repair in test F05. Compare it with the earlier open outage in F01.
+5. Use **Account 360** to inspect product records, coverage and other accounts. The dashboard and tour share the Springfield decision while this page stays open.
 
 ## What the tests revealed
 

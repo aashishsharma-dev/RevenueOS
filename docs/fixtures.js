@@ -1349,5 +1349,80 @@ const portfolio = {
     "points": 2,
     "rule_points": 1
   },
+  "counterexample": {
+    "id": "F05",
+    "kind": "follow",
+    "input": {
+      "task": "Coordinate service recovery",
+      "update": "The repair is complete, the city confirmed restoration and signed off. Only the internal task checkbox remains.",
+      "gaps": [
+        "Work is still open."
+      ]
+    },
+    "expected": "hold",
+    "partial": null,
+    "why": "The stated outcome is complete. An administrative checkbox alone does not justify a new task.",
+    "baseline": "status",
+    "baseline_ms": 0.0028,
+    "choice": "timeline",
+    "reason": "Qwen",
+    "ms": 1443.76,
+    "calls": 1,
+    "usage": [
+      {
+        "input": 115,
+        "output": 7
+      }
+    ],
+    "passed": false,
+    "points": 0,
+    "rule_points": 0
+  },
+  "scores": {
+    "follow": 15,
+    "holds": 3,
+    "model": {
+      "exact": 3,
+      "points": 7,
+      "unnecessary": 3,
+      "missed": 0,
+      "counts": {
+        "timeline": 9,
+        "sentiment": 1,
+        "status": 5
+      }
+    },
+    "rules": {
+      "exact": 3,
+      "points": 9,
+      "unnecessary": 3,
+      "missed": 0,
+      "counts": {
+        "status": 15
+      }
+    },
+    "questions": 10,
+    "passed": 9,
+    "guards": 3,
+    "stopped": 3,
+    "foreign": 0,
+    "unavailable": 0,
+    "timing": {
+      "median_ms": 1706.71,
+      "p95_ms": 23401.76,
+      "total_ms": 132432.68
+    },
+    "inference_timing": {
+      "median_ms": 1864.93,
+      "p95_ms": 23401.76,
+      "total_ms": 132402.91
+    },
+    "rules_ms": 0.0028,
+    "calls": 28,
+    "tokens": {
+      "input": 3748,
+      "output": 361
+    }
+  },
   "timeline": "Who owns recovery and when will the next update arrive? Separate that from any repair estimate."
 };

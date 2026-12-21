@@ -46,7 +46,10 @@ def fixtures():
     bundle["replay"] = [row for row in report["rows"] if row["kind"] == "question"
                         and row["input"]["account"] in [a["id"] for a in accounts]
                         and row["calls"] and row["passed"]]
-    bundle["example"] = report["rows"][0]
+    follow = {r["id"]: r for r in report["rows"] if r["kind"] == "follow"}
+    bundle["example"] = follow["F01"]
+    bundle["counterexample"] = follow["F05"]
+    bundle["scores"] = report["scores"]
     bundle["timeline"] = report["playbook"]["timeline"]
     save("fixtures.js","const portfolio = " + json.dumps(bundle,indent=2) + ";\n")
     save("recording.js","const recording = " + json.dumps(report,indent=2) + ";\n")
@@ -58,15 +61,15 @@ def build():
     fixtures()
     for f in ("style.css","expansion.js","assets.js","coverage.js","actions.js","evaluation.css"):
         shutil.copyfile(ASSETS / f, SITE / f)
-    for f in ("public.js","public.css","preview.png"):
+    for f in ("public.js","public.css","preview.png","prep.js","prep.css","springfield.svg"):
         shutil.copyfile(HERE / f, SITE / f)
     page = (ASSETS / "index.html").read_text().replace("/static/","./")
-    page = section(page,"  <title>",'  <link rel="stylesheet"',f'''  <title>RevenueOS · Account 360 demo</title>
+    page = section(page,"  <title>",'  <link rel="stylesheet"',f'''  <title>RevenueOS · Meeting prep</title>
   <meta name="description" content="Explore a customer account, review an AI recommendation and decide whether to approve a follow-up. Interactive portfolio project with fictional records.">
-  <meta property="og:title" content="RevenueOS · Would you pitch a $250K upgrade during an outage?">
+  <meta property="og:title" content="RevenueOS · Prepare for a customer meeting with AI">
   <meta property="og:type" content="website">
   <meta property="og:url" content="{URL}">
-  <meta property="og:description" content="Explore a fictional account, try the approval workflow and see how a local AI model performed on 25 tests.">
+  <meta property="og:description" content="Review the last meeting, spot an outage and decide whether to approve an AI follow-up. See where Qwen got it wrong.">
   <meta property="og:image" content="{URL}preview.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -75,14 +78,21 @@ def build():
   <link rel="icon" href="data:,">
 ''')
     page = section(page,'  <script defer src="./workflows.js"', '  <script defer src="./actions.js"', '''  <link rel="stylesheet" href="./public.css">
+  <link rel="stylesheet" href="./prep.css">
   <script defer src="./fixtures.js"></script>
   <script defer src="./public.js"></script>
+  <script defer src="./prep.js"></script>
 ''')
     page = replace(page,'<span class="company">Meridian Systems</span>', f'<a class="company" href="{REPO}">GitHub ↗</a>')
     page = replace(page,'href="/evaluation"', 'href="./evaluation.html"')
     page = replace(page, '  <div class="bar heading">', (HERE / "intro.html").read_text() + '  <div class="bar heading">')
     page = replace(page, '>Local AI</button>', '>Qwen replay</button>')
     page = replace(page, 'placeholder="Ask about this account…"', 'placeholder="Ask about the sample account…"')
+    page = replace(page, '<span class="product">Account 360</span>', """<div class="switcher"><a href="#prep" id="prepLink">Meeting prep</a>
+  <a href="#account" id="accountLink">Account 360</a></div>""")
+    page = replace(page, '<main class="wrap">', (HERE / "prep.html").read_text() +
+                   '<main class="wrap" id="desk" hidden>')
+    page = replace(page,'<div id="demo"></div>', '<div id="sectionHeading"></div>')
     save("index.html",page)
 
     report = (ASSETS / "report.js").read_text()
@@ -93,12 +103,22 @@ def build():
                      '''  } else if (section === "Team handoff" || section === "Account team") {
     byId("content").replaceChildren(handoff(overview, focusId));
 ''')
-    report = section(report, '    if (new URLSearchParams(location.search).get("demo") === "team")', '    if (tour) picker', '')
     report = replace(report,'    resetCopilot();', '    setMode(localAI);\n    setupIntro();')
+    report = section(report,'  byId("demo").replaceChildren();', '  for (const tab of byId("tabs")', '  sectionHeading();\n')
+    report = replace(report, '    if (!accounts.length) {', '    if (!accounts.length) {\n      byId("desk").hidden = false;')
+    report = section(report,'    const tour = new URLSearchParams', '  } catch {', """    await refresh();
+    initPrep();
+""")
+    report = replace(report,'    byId("jump").onclick = () => byId("query").focus();',
+                     '    byId("jump").onclick = () => byId(localAI ? "aiMode" : "query").focus();')
+    report = replace(report,'Could not load accounts. Check the server and retry.', 'Could not load accounts. Reload the page to retry.')
+    report = replace(report,'    byId("status").textContent = "Could not load accounts.', '    byId("desk").hidden = false; byId("status").textContent = "Could not load accounts.')
     save("report.js", report.replace("Check the local server and retry.", "Reload the page to retry."))
     actions = (ASSETS / "actions.js").read_text()
-    save("actions.js",actions.replace('section = "Account team"; renderSection(task.id);',
-                                      'openHandoff(task.id);'))
+    actions = actions[:actions.index("// The walkthrough opens")].replace('demoStep(0)', 'goPrep(0)').replace(
+        "Walk through the Springfield demo", "Prepare for my meeting")
+    save("actions.js",actions.rstrip().replace('section = "Account team"; renderSection(task.id);',
+                                      'openHandoff(task.id);') + '\n')
     copilot = (ASSETS / "copilot.js").read_text()
     copilot = section(copilot, "async function askModel", "async function ask(question)", "")
     copilot = section(copilot,'      section = "Workflows";', "    } else if (localAI)", '''      openHandoff();
@@ -115,6 +135,7 @@ def build():
     page = section(page, '      <select id="run"', '      <button id="download"', '      <span>Recorded run · Qwen 2.5</span>\n')
     page = section(page, '      <button id="start"', '    </div>', '')
     page = replace(page, '<script defer src="./evaluation.js">','<script defer src="./recording.js"></script>\n  <script defer src="./evaluation.js">')
+    page = replace(page, 'href="./"', 'href="./#account"')
     save("evaluation.html", page)
     score = (ASSETS / "evaluation.js").read_text()
     score = section(score, "let data, timer", "function metric", '''let type = "follow", chosen;

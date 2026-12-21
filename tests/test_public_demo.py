@@ -27,7 +27,14 @@ def test_public_site_uses_only_relative_assets_and_browser_logic():
                 continue
             if path.startswith(("https://","data:")):
                 continue
-            assert path.startswith("./") and (build.SITE / path).exists()
+            resource, _, fragment = path.partition("#")
+            assert resource.startswith("./")
+            target = build.SITE / resource
+            if target.is_dir():
+                target = target / "index.html"
+            assert target.is_file() and target.resolve().is_relative_to(build.SITE.resolve())
+            if fragment:
+                assert f'id="{fragment}"' in target.read_text()
     for script in build.SITE.glob("*.js"):
         text = script.read_text()
         assert all(x not in text for x in ("fetch(", "XMLHttpRequest", "127.0.0.1", "localhost", "seller-2"))
@@ -40,3 +47,32 @@ def test_portfolio_admits_only_three_fictional_accounts():
     assert "A-201" not in raw
     assert data["example"]["choice"] == "timeline"
     assert all(r["passed"] and r["calls"] for r in data["replay"])
+
+
+def test_meeting_prep_replays_both_real_benchmark_decisions():
+    raw = (build.SITE / "fixtures.js").read_text()
+    data = json.loads(raw.split(" = ", 1)[1].strip().removesuffix(";"))
+    report = build.reference()
+    cases = {row["id"]: row for row in report["rows"]}
+    assert data["example"] == cases["F01"]
+    assert data["counterexample"] == cases["F05"]
+    for key in ("example", "counterexample"):
+        assert data[key]["choice"] == "timeline"
+        assert data[key]["calls"] > 0
+    assert data["example"]["expected"] == "timeline"
+    assert data["counterexample"]["expected"] == "hold"
+    assert data["timeline"] == report["playbook"]["timeline"]
+    assert data["scores"] == report["scores"]
+
+
+def test_springfield_tour_matches_the_account_and_team_plan():
+    raw = (build.SITE / "fixtures.js").read_text()
+    city = json.loads(raw.split(" = ", 1)[1].strip().removesuffix(";"))["A-101"]
+    plan = next(plan for plan in city["plans"] if plan["id"] == "task-service")
+    assert [item["owner"] for item in plan["items"]] == ["support", "success", "sales"]
+    assert plan["source"] in [case["id"] for case in city["overview"]["cases"]
+                              if case["severity"] == "Critical"]
+    assert city["overview"]["meetings"][0]["follow_up"]
+    assert city["overview"]["pipeline_cents"] == 35_000_000
+    report = build.renewal_report("seller-1", "A-101", 90)
+    assert report["total_annual_cents"] == 12_000_000

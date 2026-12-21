@@ -153,9 +153,7 @@ function recordList(key) {
 }
 
 function renderSection(focusId) {
-  byId("demo").replaceChildren();
-  byId("demo").classList.remove("playing");
-  byId("reviewEntry").classList.remove("demo-focus");
+  sectionHeading();
   for (const tab of byId("tabs").children)
     tab.setAttribute("aria-pressed", String(tab.textContent === section));
   byId("renewal").hidden = section !== "Overview";
@@ -214,6 +212,7 @@ async function init() {
   try {
     const accounts = await getJSON("/api/accounts");
     if (!accounts.length) {
+      byId("desk").hidden = false;
       byId("status").textContent = "No accounts assigned.";
       return;
     }
@@ -232,15 +231,12 @@ async function init() {
       byId("tabs").append(tab);
     }
     byId("retry").onclick = refresh;
-    byId("jump").onclick = () => byId("query").focus();
+    byId("jump").onclick = () => byId(localAI ? "aiMode" : "query").focus();
     initCopilot();
-    const tour = new URLSearchParams(location.search).get("demo") === "springfield" &&
-      accounts.some(a => a.id === "A-101");
-    if (tour) picker.value = "A-101";
     await refresh();
-    if (tour && !byId("report").hidden && picker.value === "A-101") demoStep(0);
+    initPrep();
   } catch {
-    byId("status").textContent = "Could not load accounts. Check the server and retry.";
+    byId("desk").hidden = false; byId("status").textContent = "Could not load accounts. Reload the page to retry.";
     byId("retry").hidden = false;
   }
 }
