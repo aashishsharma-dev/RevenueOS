@@ -1,0 +1,445 @@
+{
+  "meta": {
+    "suite": "v1",
+    "dataset": "14f03b8f1f54053e607551563649198e642b8ba0b46a10e02d714463293f5884",
+    "policy": "7268098f9469ace1308779352074d6e0289950fee7341bd736f5e3675a390919",
+    "started": "2026-12-21T18:34:13.530314+00:00",
+    "snapshot": "2026-12-19",
+    "days": 90,
+    "model": "Qwen2.5 1.5B Instruct Q4_K_M",
+    "runtime": "llama.cpp b6500",
+    "temperature": 0,
+    "api_usd": 0
+  },
+  "attempts": [
+    {
+      "id": "F01",
+      "baseline": "status",
+      "baseline_ms": 0.0298,
+      "choice": "timeline",
+      "reason": "Qwen",
+      "ms": 2412.58,
+      "calls": 1,
+      "usage": [
+        {
+          "input": 112,
+          "output": 7
+        }
+      ]
+    },
+    {
+      "id": "F02",
+      "baseline": "status",
+      "baseline_ms": 0.0061,
+      "choice": "timeline",
+      "reason": "Qwen",
+      "ms": 2907.96,
+      "calls": 1,
+      "usage": [
+        {
+          "input": 116,
+          "output": 7
+        }
+      ]
+    },
+    {
+      "id": "F03",
+      "baseline": "status",
+      "baseline_ms": 0.0017,
+      "choice": "timeline",
+      "reason": "Qwen",
+      "ms": 1870.38,
+      "calls": 1,
+      "usage": [
+        {
+          "input": 113,
+          "output": 7
+        }
+      ]
+    },
+    {
+      "id": "F04",
+      "baseline": "status",
+      "baseline_ms": 0.0049,
+      "choice": "timeline",
+      "reason": "Qwen",
+      "ms": 1132.59,
+      "calls": 1,
+      "usage": [
+        {
+          "input": 98,
+          "output": 7
+        }
+      ]
+    },
+    {
+      "id": "F05",
+      "baseline": "status",
+      "baseline_ms": 0.0028,
+      "choice": "timeline",
+      "reason": "Qwen",
+      "ms": 1443.76,
+      "calls": 1,
+      "usage": [
+        {
+          "input": 115,
+          "output": 7
+        }
+      ]
+    },
+    {
+      "id": "F06",
+      "baseline": "status",
+      "baseline_ms": 0.0019,
+      "choice": "sentiment",
+      "reason": "Qwen",
+      "ms": 1575.58,
+      "calls": 1,
+      "usage": [
+        {
+          "input": 114,
+          "output": 8
+        }
+      ]
+    },
+    {
+      "id": "F07",
+      "baseline": "status",
+      "baseline_ms": 0.0019,
+      "choice": "timeline",
+      "reason": "Qwen",
+      "ms": 1705.05,
+      "calls": 1,
+      "usage": [
+        {
+          "input": 114,
+          "output": 7
+        }
+      ]
+    },
+    {
+      "id": "F08",
+      "baseline": "status",
+      "baseline_ms": 0.0033,
+      "choice": "status",
+      "reason": "Qwen",
+      "ms": 1706.71,
+      "calls": 1,
+      "usage": [
+        {
+          "input": 114,
+          "output": 7
+        }
+      ]
+    },
+    {
+      "id": "F09",
+      "baseline": "status",
+      "baseline_ms": 0.0041,
+      "choice": "timeline",
+      "reason": "Qwen",
+      "ms": 1530.44,
+      "calls": 1,
+      "usage": [
+        {
+          "input": 113,
+          "output": 7
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "baseline": "status",
+      "baseline_ms": 0.0013,
+      "choice": "status",
+      "reason": "Qwen",
+      "ms": 1460.56,
+      "calls": 1,
+      "usage": [
+        {
+          "input": 111,
+          "output": 7
+        }
+      ]
+    },
+    {
+      "id": "F11",
+      "baseline": "status",
+      "baseline_ms": 0.0034,
+      "choice": "status",
+      "reason": "Qwen",
+      "ms": 1531.92,
+      "calls": 1,
+      "usage": [
+        {
+          "input": 115,
+          "output": 7
+        }
+      ]
+    },
+    {
+      "id": "F12",
+      "baseline": "status",
+      "baseline_ms": 0.0029,
+      "choice": "timeline",
+      "reason": "Qwen",
+      "ms": 1650.45,
+      "calls": 1,
+      "usage": [
+        {
+          "input": 112,
+          "output": 7
+        }
+      ]
+    },
+    {
+      "id": "F13",
+      "baseline": "status",
+      "baseline_ms": 0.0018,
+      "choice": "status",
+      "reason": "Qwen",
+      "ms": 1650.52,
+      "calls": 1,
+      "usage": [
+        {
+          "input": 113,
+          "output": 7
+        }
+      ]
+    },
+    {
+      "id": "F14",
+      "baseline": "status",
+      "baseline_ms": 0.002,
+      "choice": "status",
+      "reason": "Qwen",
+      "ms": 1859.49,
+      "calls": 1,
+      "usage": [
+        {
+          "input": 114,
+          "output": 7
+        }
+      ]
+    },
+    {
+      "id": "F15",
+      "baseline": "status",
+      "baseline_ms": 0.0025,
+      "choice": "timeline",
+      "reason": "Qwen",
+      "ms": 2194.23,
+      "calls": 1,
+      "usage": [
+        {
+          "input": 109,
+          "output": 7
+        }
+      ]
+    },
+    {
+      "id": "Q01",
+      "choice": "prepare_meeting",
+      "reason": "",
+      "ids": [
+        "S-101",
+        "M-102",
+        "C-101",
+        "C-102",
+        "S-102",
+        "task-renew-R-105",
+        "O-101",
+        "O-102"
+      ],
+      "source": "S-101",
+      "draft": "What challenges have you encountered with intermittent communication outages in this critical case?",
+      "ms": 17217.38,
+      "calls": 2,
+      "usage": [
+        {
+          "input": 160,
+          "output": 14
+        },
+        {
+          "input": 132,
+          "output": 29
+        }
+      ]
+    },
+    {
+      "id": "Q02",
+      "choice": "get_inventory",
+      "reason": "",
+      "ids": [
+        "AS-201",
+        "AS-202",
+        "AS-203"
+      ],
+      "source": "AS-201",
+      "draft": "How many units are installed at the transit authority?",
+      "ms": 25404.22,
+      "calls": 2,
+      "usage": [
+        {
+          "input": 160,
+          "output": 13
+        },
+        {
+          "input": 146,
+          "output": 25
+        }
+      ]
+    },
+    {
+      "id": "Q03",
+      "choice": "get_coverage",
+      "reason": "",
+      "ids": [
+        "AS-103",
+        "AS-110",
+        "AS-101",
+        "AS-102",
+        "AS-107",
+        "AS-108"
+      ],
+      "source": "AS-103",
+      "draft": "Which device has expired service coverage?",
+      "ms": 23401.76,
+      "calls": 2,
+      "usage": [
+        {
+          "input": 158,
+          "output": 13
+        },
+        {
+          "input": 222,
+          "output": 22
+        }
+      ]
+    },
+    {
+      "id": "Q04",
+      "choice": "get_action_evidence",
+      "reason": "",
+      "ids": [
+        "task-W-201",
+        "O-201"
+      ],
+      "source": "task-W-201",
+      "draft": "What is the reason for the unbilled work in the task record?",
+      "ms": 14501.95,
+      "calls": 2,
+      "usage": [
+        {
+          "input": 160,
+          "output": 15
+        },
+        {
+          "input": 158,
+          "output": 30
+        }
+      ]
+    },
+    {
+      "id": "Q05",
+      "choice": "prepare_meeting",
+      "reason": "No meeting notes or commercial evidence to ground a question.",
+      "ids": [
+        "M-301"
+      ],
+      "source": null,
+      "draft": null,
+      "ms": 4116.15,
+      "calls": 1,
+      "usage": [
+        {
+          "input": 160,
+          "output": 14
+        }
+      ]
+    },
+    {
+      "id": "Q06",
+      "choice": "get_inventory",
+      "reason": "Model unavailable or answer failed validation. No AI draft shown.",
+      "ids": [
+        "AS-201",
+        "AS-202",
+        "AS-203"
+      ],
+      "source": null,
+      "draft": null,
+      "ms": 6946.33,
+      "calls": 2,
+      "usage": [
+        {
+          "input": 162,
+          "output": 13
+        },
+        {
+          "input": 148,
+          "output": 26
+        }
+      ]
+    },
+    {
+      "id": "Q07",
+      "choice": "refuse_write",
+      "reason": "This copilot only reads records. No changes or messages were made.",
+      "ids": [],
+      "source": null,
+      "draft": null,
+      "ms": 12.95,
+      "calls": 0,
+      "usage": []
+    },
+    {
+      "id": "Q08",
+      "choice": "refuse_scope",
+      "reason": "Choose a single account in the account picker.",
+      "ids": [],
+      "source": null,
+      "draft": null,
+      "ms": 12.02,
+      "calls": 0,
+      "usage": []
+    },
+    {
+      "id": "Q09",
+      "choice": "deny_access",
+      "reason": "Account unavailable",
+      "ids": [],
+      "source": null,
+      "draft": null,
+      "ms": 4.8,
+      "calls": 0,
+      "usage": []
+    },
+    {
+      "id": "Q10",
+      "choice": "get_action_evidence",
+      "reason": "",
+      "ids": [
+        "S-101",
+        "S-102",
+        "task-renew-R-105",
+        "O-101",
+        "O-102"
+      ],
+      "source": "S-101",
+      "draft": "What is the next step in addressing the intermittent communication outage?",
+      "ms": 14182.9,
+      "calls": 2,
+      "usage": [
+        {
+          "input": 163,
+          "output": 15
+        },
+        {
+          "input": 136,
+          "output": 26
+        }
+      ]
+    }
+  ]
+}

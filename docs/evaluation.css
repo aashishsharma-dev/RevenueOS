@@ -1,0 +1,65 @@
+header a{color:#acf3e4;margin-left:auto}
+header a:hover{text-decoration:underline}
+main{padding-bottom:36px}
+.title{margin-top:28px}
+.bar:not(header .bar){flex-wrap:wrap}
+.title .label{color:var(--teal);margin-bottom:6px}
+h1{font-size:clamp(21px,2vw,28px)}
+select{border:1px solid #cbd9e2;border-radius:8px;padding:8px 10px;background:white;font-size:13px}
+button:disabled{opacity:.56;cursor:default}
+#info{font-size:13px;color:var(--soft);margin:10px 0 20px}
+progress{accent-color:var(--teal)}
+#metricsBox{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+#metricsBox>div,.methods,.panel{background:white;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+#metricsBox>div{padding:18px 20px;display:grid;gap:3px}
+#metricsBox .accent{background:linear-gradient(120deg,#102740,#165458);color:white;border-color:transparent}
+#metricsBox .accent small{color:#c5eeea}
+#metricsBox span{font-size:14px;font-weight:590}
+#metricsBox strong{font-size:30px;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+#metricsBox .warn strong,.error{color:#a53e23}
+#takeaway{margin:14px 0;font-size:14px}
+.methods{font-size:14px;padding:12px 18px}
+.methods summary{color:var(--teal);font-weight:600}
+.methods p{margin-top:9px}
+.controls{margin:22px 0 12px;color:var(--soft);font-size:13px}
+#types{padding:4px;border-radius:10px;background:#e2ebf2;gap:2px}
+#types button{padding:7px 14px;font-weight:600;border-radius:7px}
+#types [aria-pressed=true]{background:white;box-shadow:0 1px 4px #10274014;color:#00665d}
+.columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.16fr);gap:18px;align-items:start}
+.columns .panel{overflow-wrap:anywhere}
+.cases{padding:0;overflow:hidden}
+.cases>.bar{padding:16px 18px}
+#count,.caseid{color:var(--soft);font-size:12px;font-variant-numeric:tabular-nums}
+#list{max-height:660px;overflow:auto}
+#list button{width:100%;display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;text-align:left;border-top:1px solid #e3ebf2;padding:13px 16px;font-size:14px}
+#list button:hover{background:#f5fafb}
+#list button[aria-pressed=true]{box-shadow:inset 4px 0 var(--teal);background:#eaf8f5}
+#list small,#example small{display:block;margin-top:5px}
+#list button:focus-visible{outline-offset:-3px}
+.badge{font-size:12px;font-weight:600;padding:4px 10px;border-radius:20px}
+.pass{color:#096052;background:#d8f3e8}
+.miss{color:#933e1d;background:#ffecdf}
+#example h2{margin:12px 0}
+#example blockquote{background:#f0f5f9;font-size:15px;border-left:3px solid #4c889f;margin:14px 0 6px;padding:12px 16px}
+#example h3{margin:16px 0 5px;font-size:14px}
+#example p{font-size:14px;line-height:1.55}
+.choices{margin:16px 0;border-block:1px solid var(--line);padding:8px 0}
+.choices>div{display:flex;justify-content:space-between;gap:24px;font-size:14px;margin:6px 0}
+.choices span{color:var(--soft)}
+.choices strong{text-align:right}
+.rate{margin-top:18px;border-top:1px solid var(--line)}
+.rate .bar{margin:10px 0}
+.rate [aria-pressed=true]{background:var(--teal);color:white}
+@media(max-width:940px){#metricsBox{grid-template-columns:1fr 1fr}}
+@media(max-width:780px){
+  .columns{grid-template-columns:minmax(0,1fr)}
+  #list{max-height:270px}
+  #example{padding:16px;scroll-margin:12px}
+  #metricsBox>div{padding:12px}
+  #metricsBox{gap:8px}
+  #metricsBox strong{font-size:24px}
+  #metricsBox span{font-size:13px}
+  .title .bar{gap:6px}
+  .team-btn,select{font-size:12px;padding:8px}
+  header .product{display:none}
+}

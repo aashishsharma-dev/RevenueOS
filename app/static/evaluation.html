@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI evaluation · RevenueOS</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/evaluation.css">
+  <script defer src="/static/evaluation.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <strong><svg aria-hidden="true" width="32" height="29" viewBox="0 0 33 29">
+    <path d="M1 25 13 4h6L7 25ZM11 25 23 4h6L17 25Z" fill="#70dfcb"/>
+    <path d="M22 25 27 16l5 9Z" fill="white"/></svg>RevenueOS</strong>
+  <span class="product">AI evaluation</span>
+  <a href="/">← Account 360</a>
+</div></header>
+<main class="wrap">
+  <div class="bar spread title">
+    <div><div class="label">Synthetic benchmark · v1</div><h1>Does Qwen choose the right follow-up?</h1></div>
+    <div class="bar">
+      <select id="run" aria-label="Report"><option value="reference">First recorded run</option></select>
+      <button id="download" class="team-btn" disabled>Export JSON</button>
+      <button id="start" class="team-btn primary" disabled>Run again</button>
+    </div>
+  </div>
+  <div class="bar" id="info"><progress id="progress" hidden></progress><span role="status" id="state">Loading the recorded run…</span></div>
+  <div id="results" hidden>
+    <section id="metricsBox" aria-label="Results"></section>
+    <p id="takeaway"></p>
+    <details class="methods">
+      <summary>Scoring, timing and model details</summary>
+      <div id="methods"></div>
+    </details>
+    <div class="bar spread controls">
+      <div class="bar" id="types">
+        <button value="follow" aria-pressed="true">Follow-ups</button>
+        <button value="question" aria-pressed="false">Tools &amp; safeguards</button>
+      </div>
+      <label>Show <select id="filter">
+        <option value="all">All cases</option><option value="miss">Misses only</option>
+        <option value="hit">Passes only</option><option value="hold">Should hold</option>
+        <option value="review">Unrated by me</option>
+      </select></label>
+    </div>
+    <div class="columns">
+      <section class="panel cases"><div class="bar spread"><h2>Test cases</h2><span id="count"></span></div>
+        <div id="list"></div>
+      </section>
+      <section class="panel" id="example" aria-label="Selected case"></section>
+    </div>
+  </div>
+</main>
+</body>
+</html>
