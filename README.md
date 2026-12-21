@@ -45,3 +45,10 @@ The public demo is a static GitHub Pages site. It uses no live model service, AP
 - [demo/build.py](demo/build.py) builds the static [docs](docs) site from a fixed list of assets and fictional records. The full project remains runnable without the optional AI download.
 
 See [SETUP.md](SETUP.md) for installation, tests and reproduction steps.
+
+## License
+
+The RevenueOS code and documentation are available under the [MIT License](LICENSE).
+You can use, modify and share them, including in commercial projects. Keep the copyright and license notice with copies or substantial portions of the software.
+
+Third-party dependencies and the separately downloaded Qwen model and llama.cpp runtime retain their own licenses.
