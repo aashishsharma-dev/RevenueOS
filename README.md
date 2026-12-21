@@ -2,11 +2,11 @@
 
 **Would you pitch a $250,000 upgrade while the customer is dealing with a critical outage?**
 
-[Explore the interactive demo](https://aashishsukhmeet-lab.github.io/RevenueOS/) · [Review the AI results](https://aashishsukhmeet-lab.github.io/RevenueOS/evaluation.html) · [Run it locally](SETUP.md)
+[Explore the interactive demo](https://aashishsharma-dev.github.io/RevenueOS/) · [Review the AI results](https://aashishsharma-dev.github.io/RevenueOS/evaluation.html) · [Run it locally](SETUP.md)
 
 RevenueOS is a portfolio project for sales and customer success teams. It brings purchase history, installed equipment, support cases, renewal terms, decision makers and meeting notes together so a seller can decide what to discuss and which teammate needs to follow up.
 
-[![RevenueOS demo showing an upgrade on hold during a critical outage](demo/preview.png)](https://aashishsukhmeet-lab.github.io/RevenueOS/)
+[![RevenueOS demo showing an upgrade on hold during a critical outage](demo/preview.png)](https://aashishsharma-dev.github.io/RevenueOS/)
 
 ## Try it in two minutes
 

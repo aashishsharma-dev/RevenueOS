@@ -1,13 +1,13 @@
 # Running RevenueOS
 
-For a quick look, use the [browser demo](https://aashishsukhmeet-lab.github.io/RevenueOS/). No installation or account is needed.
+For a quick look, use the [browser demo](https://aashishsharma-dev.github.io/RevenueOS/). No installation or account is needed.
 
 ## Full local app
 
 Tested on Intel macOS with Python 3.13 and Make. Node.js 24 runs the JavaScript tests. The Python app and recorded results work without Node or model weights.
 
 ```bash
-git clone https://github.com/aashishsukhmeet-lab/RevenueOS.git
+git clone https://github.com/aashishsharma-dev/RevenueOS.git
 cd RevenueOS
 python3.13 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt

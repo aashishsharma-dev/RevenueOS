@@ -12,8 +12,8 @@ ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "app" / "static"
 SITE = ROOT / "docs"
 HERE = ROOT / "demo"
-URL = "https://aashishsukhmeet-lab.github.io/RevenueOS/"
-REPO = "https://github.com/aashishsukhmeet-lab/RevenueOS"
+URL = "https://aashishsharma-dev.github.io/RevenueOS/"
+REPO = "https://github.com/aashishsharma-dev/RevenueOS"
 
 
 def replace(text, before, after):
